@@ -44,7 +44,7 @@ export function Card({ className, children }: { className?: string; children: Re
 }
 
 export function PageHeader({ eyebrow, title, description: _description, action }: { eyebrow?: string; title: string; description?: string; action?: ReactNode }) {
-  return <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  return <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <div>
       {eyebrow && <div className="mb-1 text-xs font-bold uppercase tracking-[.18em] text-indigo-300">{eyebrow}</div>}
       <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h1>
@@ -100,16 +100,6 @@ export function Modal({
     <Dialog.Root
       open={open}
       onOpenChange={(nextOpen) => {
-        /*
-          O Radix pode emitir "false" por eventos internos
-          de foco, clique externo ou mudança de aba.
-
-          Como o modal é controlado pela aplicação,
-          ignoramos fechamentos implícitos.
-
-          O fechamento é feito explicitamente pelo botão X,
-          ESC ou pelo código da página após salvar.
-        */
         if (nextOpen) {
           onOpenChange(true)
         }
