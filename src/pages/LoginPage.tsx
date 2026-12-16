@@ -2,7 +2,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { motion } from 'motion/react'
 import {
   ArrowRight,
-  Sparkles,
 } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { Navigate } from 'react-router-dom'
@@ -162,20 +161,16 @@ export function LoginPage() {
           opacity: 1,
           x: 0,
         }}
-        className="relative hidden overflow-hidden rounded-3xl border border-indigo-400/15 bg-gradient-to-br from-indigo-600/20 via-slate-950/70 to-cyan-500/10 p-10 lg:flex lg:flex-col lg:justify-between"
+        className="relative hidden overflow-hidden rounded-3xl border border-indigo-400/15 bg-gradient-to-br from-indigo-600/20 via-slate-950/70 to-cyan-500/10 p-8 sm:p-10 lg:flex lg:flex-col"
       >
         <div className="absolute inset-0 soft-grid opacity-70" />
 
-        <div className="relative">
+        <div className="relative flex flex-1 flex-col">
           <Brand />
 
-          <div className="mt-16 max-w-2xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-semibold text-cyan-200">
-              <Sparkles className="h-3.5 w-3.5" />
-              Suporte inteligente e rastreável
-            </div>
-
-            <h1 className="text-5xl font-black leading-[1.04] tracking-tight text-white">
+          <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
+            <div className="w-full max-w-2xl">
+              <h1 className="text-balance text-3xl font-black leading-[1.08] tracking-tight text-white xl:text-4xl 2xl:text-5xl">
               Diagnóstico primeiro.
               <br />
 
@@ -184,12 +179,13 @@ export function LoginPage() {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-7 text-slate-300/80">
+              <p className="mx-auto mt-6 max-w-lg text-base leading-7 text-slate-300/80">
               Triagem guiada para impressoras,
               coleta de evidências e chamados
               com contexto técnico desde o
               primeiro contato.
-            </p>
+              </p>
+            </div>
           </div>
         </div>
       </motion.section>
