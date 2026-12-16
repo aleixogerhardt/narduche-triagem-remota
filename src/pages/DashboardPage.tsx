@@ -127,15 +127,10 @@ export function DashboardPage() {
         })}
       </div>
 
-      <div className="mx-auto mt-6 w-full min-w-0 max-w-5xl">
+      <div className="mt-6 w-full min-w-0">
         <Card className="w-full min-w-0 max-w-full">
           <div className="mb-5 flex min-w-0 flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0">
-              <h2 className="font-bold text-white">Chamados recentes</h2>
-              <p className="mt-1 text-sm text-slate-400">
-                Consulte os atendimentos registrados e acompanhe o andamento de cada solicitação.
-              </p>
-            </div>
+            <h2 className="font-bold text-white">Chamados recentes</h2>
 
             <Link
               to="/chamados"
