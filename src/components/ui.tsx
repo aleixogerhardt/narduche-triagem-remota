@@ -43,12 +43,11 @@ export function Card({ className, children }: { className?: string; children: Re
   return <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={cn('surface rounded-2xl p-4 sm:p-5', className)}>{children}</motion.section>
 }
 
-export function PageHeader({ eyebrow, title, description, action }: { eyebrow?: string; title: string; description?: string; action?: ReactNode }) {
+export function PageHeader({ eyebrow, title, description: _description, action }: { eyebrow?: string; title: string; description?: string; action?: ReactNode }) {
   return <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
     <div>
       {eyebrow && <div className="mb-1 text-xs font-bold uppercase tracking-[.18em] text-indigo-300">{eyebrow}</div>}
       <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h1>
-      {description && <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">{description}</p>}
     </div>
     {action}
   </div>
