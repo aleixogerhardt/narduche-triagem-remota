@@ -1,4 +1,3 @@
-
 import { useQuery } from '@tanstack/react-query'
 import { motion } from 'motion/react'
 import {
@@ -7,7 +6,6 @@ import {
   CheckCircle2,
   ClipboardList,
   Printer,
-  Wrench,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import {
@@ -57,8 +55,10 @@ export function DashboardPage() {
     t => t.status === 'resolved',
   ).length
 
+  const isAdmin = profile?.role === 'admin'
+
   const stats =
-    profile?.role === 'admin'
+    isAdmin
       ? ([
           [Building2, 'Empresas', companies.data?.length ?? 0],
           [Printer, 'Equipamentos', printers.data?.length ?? 0],
@@ -75,11 +75,13 @@ export function DashboardPage() {
     <div className="w-full min-w-0 max-w-full">
       <PageHeader
         eyebrow="Narduche"
-        title={`Olá, ${profile?.full_name?.split(' ')[0] ?? 'usuário'}`}
+        title={isAdmin ? 'Painel administrativo' : 'Olá, ' + (profile?.full_name?.split(' ')[0] ?? 'usuário')}
         description={
-          profile?.role === 'client'
-            ? 'Faça uma triagem antes de abrir um chamado. O diagnóstico fica registrado para a equipe técnica.'
-            : 'Acompanhe os atendimentos e o estado operacional da plataforma.'
+          isAdmin
+            ? 'Gerencie empresas e equipamentos e acompanhe os chamados técnicos em um só lugar.'
+            : profile?.role === 'client'
+              ? 'Faça uma triagem antes de abrir um chamado. O diagnóstico fica registrado para a equipe técnica.'
+              : 'Acompanhe os chamados e organize os atendimentos técnicos.'
         }
         action={
           profile?.role === 'client' ? (
@@ -125,19 +127,19 @@ export function DashboardPage() {
         })}
       </div>
 
-      <div className="mt-6 grid w-full min-w-0 max-w-full grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
+      <div className="mx-auto mt-6 w-full min-w-0 max-w-5xl">
         <Card className="w-full min-w-0 max-w-full">
-          <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3">
+          <div className="mb-5 flex min-w-0 flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
               <h2 className="font-bold text-white">Chamados recentes</h2>
-              <p className="mt-1 text-xs text-slate-500">
-                Dados lidos diretamente do PostgreSQL.
+              <p className="mt-1 text-sm text-slate-400">
+                Consulte os atendimentos registrados e acompanhe o andamento de cada solicitação.
               </p>
             </div>
 
             <Link
               to="/chamados"
-              className="shrink-0 text-xs font-semibold text-indigo-300"
+              className="shrink-0 text-sm font-semibold text-indigo-300"
             >
               Ver todos
             </Link>
@@ -146,22 +148,22 @@ export function DashboardPage() {
           {(tickets.data?.length ?? 0) === 0 ? (
             <EmptyState
               title="Nenhum chamado"
-              description="Quando uma triagem for escalada, o chamado aparecerá aqui."
+              description="Quando uma triagem for encaminhada para atendimento, o chamado aparecerá aqui."
             />
           ) : (
-            <div className="w-full min-w-0 space-y-2">
+            <div className="w-full min-w-0 space-y-3">
               {tickets.data!.slice(0, 5).map(t => (
                 <Link
                   key={t.id}
-                  to={`/chamados/${t.id}`}
-                  className="flex w-full min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/30 p-3 transition hover:border-slate-700"
+                  to={'/chamados/' + t.id}
+                  className="flex w-full min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/30 p-4 transition hover:border-slate-700"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-semibold text-slate-200">
+                    <div className="truncate text-sm font-semibold text-slate-200 sm:text-base">
                       {t.ticket_number} · {t.issue_categories?.name ?? 'Chamado'}
                     </div>
 
-                    <div className="mt-1 truncate text-xs text-slate-500">
+                    <div className="mt-1 truncate text-xs text-slate-400 sm:text-sm">
                       {t.printers?.name} · {formatDate(t.created_at)}
                     </div>
                   </div>
@@ -173,21 +175,6 @@ export function DashboardPage() {
               ))}
             </div>
           )}
-        </Card>
-
-        <Card className="w-full min-w-0 max-w-full">
-          <div className="min-w-0 rounded-2xl bg-gradient-to-br from-indigo-500/15 to-cyan-400/5 p-4">
-            <Wrench className="h-6 w-6 text-indigo-300" />
-
-            <h2 className="mt-4 font-bold text-white">
-              Fluxo orientado
-            </h2>
-
-            <p className="mt-2 break-words text-sm leading-6 text-slate-400">
-              A triagem registra cada etapa antes da escalada, melhorando a
-              qualidade das informações do suporte.
-            </p>
-          </div>
         </Card>
       </div>
     </div>
