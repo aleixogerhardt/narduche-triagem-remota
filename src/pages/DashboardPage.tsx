@@ -57,32 +57,24 @@ export function DashboardPage() {
 
   const isAdmin = profile?.role === 'admin'
 
-  const stats =
-    isAdmin
-      ? ([
-          [Building2, 'Empresas', companies.data?.length ?? 0],
-          [Printer, 'Equipamentos', printers.data?.length ?? 0],
-          [ClipboardList, 'Chamados ativos', open],
-          [CheckCircle2, 'Resolvidos', resolved],
-        ] as const)
-      : ([
-          [Printer, 'Equipamentos', printers.data?.length ?? 0],
-          [ClipboardList, 'Chamados ativos', open],
-          [CheckCircle2, 'Resolvidos', resolved],
-        ] as const)
+  const stats = isAdmin
+    ? ([
+        [Building2, 'Empresas', companies.data?.length ?? 0],
+        [Printer, 'Equipamentos', printers.data?.length ?? 0],
+        [ClipboardList, 'Chamados ativos', open],
+        [CheckCircle2, 'Resolvidos', resolved],
+      ] as const)
+    : ([
+        [Printer, 'Equipamentos', printers.data?.length ?? 0],
+        [ClipboardList, 'Chamados ativos', open],
+        [CheckCircle2, 'Resolvidos', resolved],
+      ] as const)
 
   return (
     <div className="w-full min-w-0 max-w-full">
       <PageHeader
         eyebrow="Narduche"
         title={isAdmin ? 'Painel administrativo' : 'Olá, ' + (profile?.full_name?.split(' ')[0] ?? 'usuário')}
-        description={
-          isAdmin
-            ? 'Gerencie empresas e equipamentos e acompanhe os chamados técnicos em um só lugar.'
-            : profile?.role === 'client'
-              ? 'Faça uma triagem antes de abrir um chamado. O diagnóstico fica registrado para a equipe técnica.'
-              : 'Acompanhe os chamados e organize os atendimentos técnicos.'
-        }
         action={
           profile?.role === 'client' ? (
             <Link
@@ -96,7 +88,7 @@ export function DashboardPage() {
         }
       />
 
-      <div className="grid w-full min-w-0 max-w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className={`grid w-full min-w-0 max-w-full grid-cols-1 gap-3 sm:grid-cols-2 ${isAdmin ? 'xl:grid-cols-4' : 'xl:grid-cols-3'}`}>
         {stats.map(([Icon, label, value], i) => {
           const C = Icon
 
