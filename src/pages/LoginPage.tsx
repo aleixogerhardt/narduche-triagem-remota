@@ -170,7 +170,7 @@ export function LoginPage() {
 
           <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
             <div className="w-full max-w-2xl">
-            <h1 className="text-balance text-3xl font-black leading-[1.08] tracking-tight text-white xl:text-4xl 2xl:text-5xl">
+              <h1 className="text-balance text-3xl font-black leading-[1.08] tracking-tight text-white xl:text-4xl 2xl:text-5xl">
               Diagnóstico primeiro.
               <br />
 
@@ -179,12 +179,12 @@ export function LoginPage() {
               </span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-lg text-base leading-7 text-slate-300/80">
+              <p className="mx-auto mt-6 max-w-lg text-base leading-7 text-slate-300/80">
               Triagem guiada para impressoras,
               coleta de evidências e chamados
               com contexto técnico desde o
               primeiro contato.
-            </p>
+              </p>
             </div>
           </div>
         </div>
