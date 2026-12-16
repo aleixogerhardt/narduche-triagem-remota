@@ -2,8 +2,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { motion } from 'motion/react'
 import {
   ArrowRight,
-  Database,
-  ShieldCheck,
   Sparkles,
 } from 'lucide-react'
 import { useForm } from 'react-hook-form'
@@ -194,58 +192,6 @@ export function LoginPage() {
             </p>
           </div>
         </div>
-
-        <div className="relative grid grid-cols-3 gap-3">
-          {[
-            [
-              ShieldCheck,
-              'RLS',
-              'Autorização no banco',
-            ],
-            [
-              Database,
-              'PostgreSQL',
-              'Dados centralizados',
-            ],
-            [
-              Sparkles,
-              'Mobile First',
-              'Experiência responsiva',
-            ],
-          ].map(
-            ([
-              Icon,
-              title,
-              description,
-            ]) => {
-              const IconComponent =
-                Icon as typeof ShieldCheck
-
-              return (
-                <div
-                  key={String(
-                    title,
-                  )}
-                  className="rounded-2xl border border-white/8 bg-white/5 p-4"
-                >
-                  <IconComponent className="mb-4 h-5 w-5 text-indigo-300" />
-
-                  <div className="text-sm font-bold text-white">
-                    {String(
-                      title,
-                    )}
-                  </div>
-
-                  <div className="mt-1 text-xs text-slate-500">
-                    {String(
-                      description,
-                    )}
-                  </div>
-                </div>
-              )
-            },
-          )}
-        </div>
       </motion.section>
 
       <section className="flex min-h-[calc(100vh-2rem)] items-center justify-center">
@@ -274,8 +220,8 @@ export function LoginPage() {
             </h2>
 
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              Use sua conta cadastrada
-              no Supabase Auth.
+              Use seu e-mail e senha cadastrados
+              para acessar o sistema.
             </p>
           </div>
 
@@ -358,9 +304,8 @@ export function LoginPage() {
           </form>
 
           <p className="mt-6 text-center text-xs leading-5 text-slate-600">
-            A autenticação é processada
-            pelo Supabase Auth. A aplicação
-            não armazena senhas.
+            Se precisar de ajuda com seu acesso,
+            entre em contato com o suporte da Narduche.
           </p>
         </motion.div>
       </section>
